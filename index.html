@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT企業から高校情報教員へのキャリアロードマップ</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap');
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+        }
+        .step-active {
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+        }
+        @media print {
+            .no-print {
+                display: none;
+            }
+            body {
+                background: white;
+                color: black;
+            }
+            .print-page {
+                page-break-after: always;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- ヘッダー -->
+    <header class="bg-gradient-to-r from-blue-700 to-indigo-800 text-white shadow-md no-print">
+        <div class="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div>
+                    <span class="bg-blue-500 text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">キャリア支援・教職課程教材</span>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">ITエンジニアから「高校情報科教員」への転身フロー</h1>
+                    <p class="text-blue-100 mt-1 text-sm sm:text-base">大学で免許取得 ➜ IT企業勤務 ➜ 30代後半で教職へ就くための完全ガイド</p>
+                </div>
+                <button onclick="window.print()" class="bg-white text-blue-700 hover:bg-blue-50 font-bold px-4 py-2 rounded-lg shadow transition flex items-center gap-2 text-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                    </svg>
+                    教材を印刷 / PDF保存
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-8 sm:px-6 lg:px-8">
+        
+        <!-- キャリアの全体俯瞰（ロードマップ図） -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-8 print-page">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="p-2 bg-blue-100 text-blue-700 rounded-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+                    </svg>
+                </div>
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900">全体キャリアマップ（5つのフェーズ）</h2>
+                    <p class="text-xs sm:text-sm text-slate-500">各フェーズをクリックすると、詳しいアクションプランと注意点が表示されます。</p>
+                </div>
+            </div>
+
+            <!-- ビジュアルタイムライン -->
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-4 relative">
+                <!-- Phase 1 -->
+                <button onclick="selectPhase(1)" id="btn-phase-1" class="phase-btn text-left p-4 rounded-xl border-2 border-blue-500 bg-blue-50/50 hover:bg-blue-50 transition relative group">
+                    <div class="absolute -top-3 left-4 bg-blue-600 text-white text-xs font-bold px-2 py-0.5 rounded-full">Phase 1</div>
+                    <div class="font-bold text-blue-800 text-sm mt-1">大学時代（18~22歳）</div>
+                    <div class="text-lg font-bold text-slate-900 mt-1">教員免許の取得</div>
+                    <p class="text-xs text-slate-600 mt-2 line-clamp-2">情報学部で専門知識を学び、教職課程を修めて「一種免許状（情報）」を取得。</p>
+                    <div class="mt-3 text-xs text-blue-600 font-semibold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                        詳細を見る &rarr;
+                    </div>
+                </button>
+
+                <!-- Phase 2 -->
+                <button onclick="selectPhase(2)" id="btn-phase-2" class="phase-btn text-left p-4 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition relative group">
+                    <div class="absolute -top-3 left-4 bg-slate-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">Phase 2</div>
+                    <div class="font-bold text-slate-500 text-sm mt-1">IT企業勤務（20代~30代前半）</div>
+                    <div class="text-lg font-bold text-slate-900 mt-1">実践的ITスキルの蓄積</div>
+                    <p class="text-xs text-slate-600 mt-2 line-clamp-2">エンジニアやPMとして最新技術、プロジェクト管理、ビジネスマナーを学ぶ。</p>
+                    <div class="mt-3 text-xs text-slate-500 font-semibold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                        詳細を見る &rarr;
+                    </div>
+                </button>
+
+                <!-- Phase 3 -->
+                <button onclick="selectPhase(3)" id="btn-phase-3" class="phase-btn text-left p-4 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition relative group">
+                    <div class="absolute -top-3 left-4 bg-slate-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">Phase 3</div>
+                    <div class="font-bold text-slate-500 text-sm mt-1">転身準備（35歳前後）</div>
+                    <div class="text-lg font-bold text-slate-900 mt-1">教育現場の現状分析</div>
+                    <p class="text-xs text-slate-600 mt-2 line-clamp-2">高校「情報I・II」の学習指導要領を分析し、最新教育トレンドや制度変更を調査。</p>
+                    <div class="mt-3 text-xs text-slate-500 font-semibold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                        詳細を見る &rarr;
+                    </div>
+                </button>
+
+                <!-- Phase 4 -->
+                <button onclick="selectPhase(4)" id="btn-phase-4" class="phase-btn text-left p-4 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition relative group">
+                    <div class="absolute -top-3 left-4 bg-slate-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">Phase 4</div>
+                    <div class="font-bold text-slate-500 text-sm mt-1">試験・採用（30代後半）</div>
+                    <div class="text-lg font-bold text-slate-900 mt-1">教員採用試験への挑戦</div>
+                    <p class="text-xs text-slate-600 mt-2 line-clamp-2">一般選考または「社会人特別選考」を活用し、筆記の一部免除や模擬授業に挑む。</p>
+                    <div class="mt-3 text-xs text-slate-500 font-semibold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                        詳細を見る &rarr;
+                    </div>
+                </button>
+
+                <!-- Phase 5 -->
+                <button onclick="selectPhase(5)" id="btn-phase-5" class="phase-btn text-left p-4 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition relative group">
+                    <div class="absolute -top-3 left-4 bg-slate-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">Phase 5</div>
+                    <div class="font-bold text-slate-500 text-sm mt-1">教職スタート（30代後半~）</div>
+                    <div class="text-lg font-bold text-slate-900 mt-1">高校教員として活躍</div>
+                    <p class="text-xs text-slate-600 mt-2 line-clamp-2">IT業界の最先端知見を活かした授業、探究学習、校務の情報化をリード。</p>
+                    <div class="mt-3 text-xs text-slate-500 font-semibold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                        詳細を見る &rarr;
+                    </div>
+                </button>
+            </div>
+
+            <!-- フェーズ別の動的詳細表示 -->
+            <div id="phase-detail-container" class="mt-8 bg-blue-50/50 rounded-xl p-6 border border-blue-100 transition-all duration-300">
+                <!-- 初期値：Phase 1 の内容 -->
+                <div id="phase-detail-content">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-blue-100 pb-4 mb-4">
+                        <div>
+                            <span class="text-xs font-bold text-blue-700 bg-blue-100 px-3 py-1 rounded-full">大学時代（18〜22歳）</span>
+                            <h3 class="text-xl font-bold text-slate-900 mt-1">学業と教職課程の両立・免許の確実な取得</h3>
+                        </div>
+                        <div class="text-sm text-slate-500 font-medium">重要度: <span class="text-red-500 font-bold">★★★★★</span></div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-bold text-slate-800 flex items-center gap-2 mb-2">
+                                <span class="w-2 h-2 rounded-full bg-blue-600"></span> 大学でのアクションプラン
+                            </h4>
+                            <ul class="space-y-2 text-sm text-slate-600 pl-4 list-disc">
+                                <li><strong>教職課程の履修：</strong> 卒業要件の講義に加え、教育原理、発達理解、情報科教育法などの教職科目を漏れなく単位取得する。</li>
+                                <li><strong>介護等体験・教育実習：</strong> 中学校免許も併せて取る場合は介護等体験が必須。高校情報のみの場合は、3〜4年次に行われる母校などでの教育実習（通常2週間）に全力で臨む。</li>
+                                <li><strong>免許申請の完了：</strong> 卒業時に「高等学校教諭一種免許状（情報）」を都道府県教育委員会に必ず申請し、紙の免許状を手元に保管する。</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg border border-slate-100 shadow-sm">
+                            <h4 class="font-bold text-slate-800 flex items-center gap-2 mb-2 text-sm text-amber-700">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                                </svg>
+                                将来に活きる「ココがポイント！」
+                            </h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                「大学時代の自分」と「30代後半の自分」を繋ぐ最大の切符がこの<b>教員免許状</b>です。
+                                近年、教員免許更新制が廃止されたため、ここで取得した免許は<b>一生モノの国家資格</b>となります。何があっても卒業と同時に取得手続きまで完了させておきましょう。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3つの疑問と解決カード -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 print-page">
+            <!-- カード1: 免許の有効期限 -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between">
+                <div>
+                    <div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-2">疑問1：免許の期限は大丈夫？</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        <b>結論：何もしなくて大丈夫です。</b><br>
+                        2022年（令和4年）7月1日に「教員免許更新制」が廃止されました。大学卒業時に取得した免許は、教職に就いていなくても失効せず「生涯有効」な状態（休眠状態）として維持されます。
+                    </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-emerald-600 font-semibold">
+                    ※更新講習の受講や申請は一切不要
+                </div>
+            </div>
+
+            <!-- カード2: 社会人特別選考 -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between">
+                <div>
+                    <div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-2">疑問2：試験対策する時間はある？</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        <b>結論：「社会人特別選考」で負担軽減！</b><br>
+                        多くの自治体で、一定以上の企業勤務経験（例: 3〜5年以上）を持つ方向けの「特別選考」があります。これにより一般教養や教職教養といった筆記試験が免除され、面接と専門試験のみで受験可能です。
+                    </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-amber-600 font-semibold">
+                    ※筆記試験免除の有無は各自治体の要項を要確認
+                </div>
+            </div>
+
+            <!-- カード3: 情報科の採用需要 -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between">
+                <div>
+                    <div class="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                        </svg>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-2">疑問3：30代後半でも受かる？</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        <b>結論：超売り手市場で大歓迎されます。</b><br>
+                        高校でのプログラミングやデータサイエンス教育（情報I・II）の本格化に伴い、民間でシステム構築や開発を行ってきた本物のプロは喉から手が出るほど欲しい人材です。年齢制限も多くの自治体で49歳〜制限なしへと緩和されています。
+                    </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-indigo-600 font-semibold">
+                    ※30代後半のIT経験者は最強の強みになります
+                </div>
+            </div>
+        </section>
+
+        <!-- インタラクティブ進路・準備状況シミュレーター -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-8 no-print">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="p-2 bg-indigo-100 text-indigo-700 rounded-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+                    </svg>
+                </div>
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900">あなた専用の「アクションプラン診断」</h2>
+                    <p class="text-sm text-slate-500">現在のステータスを選択すると、あなたが取るべき最短ルートのアドバイスを出力します。</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- 入力フォーム -->
+                <div class="space-y-4 md:col-span-1 bg-slate-50 p-4 rounded-xl border border-slate-150">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">1. 教員免許の有無</label>
+                        <select id="sim-license" onchange="runSimulation()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="yes_info">一種免許状（情報）を持っている</option>
+                            <option value="yes_other">他教科の免許のみ持っている</option>
+                            <option value="none">持っていない・大学で履修しなかった</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">2. IT業界での想定実務経験</label>
+                        <select id="sim-experience" onchange="runSimulation()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="exp_long">5年以上（開発・PM・インフラ等）</option>
+                            <option value="exp_mid">3年以上 5年未満</option>
+                            <option value="exp_short">3年未満</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">3. 希望する働き方</label>
+                        <select id="sim-style" onchange="runSimulation()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="public">公立高校の正規教員（地方公務員）</option>
+                            <option value="private">私立高校の正規教員（学校法人職員）</option>
+                            <option value="part">まずは非常勤講師・常勤講師から</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 診断結果表示 -->
+                <div class="md:col-span-2 bg-gradient-to-br from-indigo-900 to-slate-900 text-white rounded-xl p-6 relative overflow-hidden flex flex-col justify-between">
+                    <!-- 装飾用背景パターン -->
+                    <div class="absolute right-0 bottom-0 opacity-10 pointer-events-none">
+                        <svg width="200" height="200" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="50" cy="50" r="40" stroke="white" stroke-width="2"/>
+                            <path d="M50 10 L50 90 M10 50 L90 50" stroke="white" stroke-width="2"/>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-indigo-500 text-[10px] uppercase font-bold px-2 py-0.5 rounded">Diagnosis</span>
+                            <h3 class="text-lg font-bold">あなた向けのアクション診断結果</h3>
+                        </div>
+
+                        <!-- 動的に書き換わる診断内容 -->
+                        <div id="sim-result-text" class="space-y-4">
+                            <!-- JSで挿入 -->
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-indigo-800 flex justify-between items-center text-xs text-indigo-300">
+                        <span>※詳細な要件は志望自治体の「教育委員会 採用選考要項」を必ず確認してください。</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 教育現場が求めるIT人材像＆面接対策 -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8 print-page">
+            <!-- IT経験の教師力変換表 -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                <h3 class="text-lg font-bold text-slate-950 mb-4 flex items-center gap-2">
+                    <span class="w-1.5 h-6 bg-blue-600 rounded-full inline-block"></span>
+                    IT実務経験をどう教育に変換するか（強みアピール）
+                </h3>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full text-sm text-left text-slate-600">
+                        <thead class="bg-slate-50 text-slate-700 text-xs font-bold uppercase">
+                            <tr>
+                                <th class="px-4 py-3 rounded-l-lg">IT企業での経験・スキル</th>
+                                <th class="px-4 py-3 rounded-r-lg">教育現場での価値（アピールポイント）</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr>
+                                <td class="px-4 py-3 font-medium text-slate-900">システム開発・プログラミング実務</td>
+                                <td class="px-4 py-3">「情報I」のプログラミング（Python, JS等）で、教科書にない「動く楽しさ、実務での使われ方」を教えられる。</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 font-medium text-slate-900">PM（プロジェクトマネジメント）</td>
+                                <td class="px-4 py-3">総合的な探究の時間などでの「グループワーク」や「プロジェクト型学習（PBL）」を主導できる。</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 font-medium text-slate-900">セキュリティやネットワーク構築</td>
+                                <td class="px-4 py-3">学校全体のGIGAスクール構想（1人1台端末）のトラブル対処や、校内セキュリティの最適化に助言できる（校務効率化への貢献）。</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 font-medium text-slate-900">クライアントへの説明・提案</td>
+                                <td class="px-4 py-3">「専門用語を使わずに分かりやすく解説する力」をそのまま授業や保護者対応に還元できる。</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 面接対策ミニトレーナー -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col justify-between">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-950 mb-2 flex items-center gap-2">
+                        <span class="w-1.5 h-6 bg-blue-600 rounded-full inline-block"></span>
+                        社会人選考・面接の頻出質問トレーナー
+                    </h3>
+                    <p class="text-xs text-slate-500 mb-4">30代後半の転職において面接官が最も気にする質問と、その模範解答の構成案です。クリックして切り替えられます。</p>
+
+                    <div class="flex gap-2 mb-4">
+                        <button onclick="selectQuestion(1)" id="qbtn-1" class="q-tab px-3 py-1.5 rounded-lg text-xs font-bold transition bg-blue-600 text-white">質問1</button>
+                        <button onclick="selectQuestion(2)" id="qbtn-2" class="q-tab px-3 py-1.5 rounded-lg text-xs font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200">質問2</button>
+                        <button onclick="selectQuestion(3)" id="qbtn-3" class="q-tab px-3 py-1.5 rounded-lg text-xs font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200">質問3</button>
+                    </div>
+
+                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-150 min-h-[160px] flex flex-col justify-between" id="question-box">
+                        <!-- JSで動的に表示 -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 自治体別の教員採用動向（補足） -->
+        <section class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 mb-8 print-page">
+            <h3 class="text-xl font-bold mb-4 flex items-center gap-2 text-indigo-300">
+                💡 30代後半から最短で教員になるためのロードマップ・注意点まとめ
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-300">
+                <div class="space-y-3">
+                    <h4 class="font-bold text-white text-base">① 採用情報の収集スケジュール</h4>
+                    <p class="leading-relaxed">
+                        公立学校の教員採用試験は、例年<b>「3月〜4月頃」に募集要項が発表</b>され、<b>「6月〜7月頃」に1次試験（筆記・書類）</b>、<b>「8月頃」に2次試験（面接・模擬授業）</b>が行われます。<br>
+                        30代後半で仕事を続けながら受ける場合、前年の秋口から各都道府県の「教育委員会HP」で前年度の試験要項を確認し、社会人特別選考の条件（勤務年数など）を調べておくことが最重要です。
+                    </p>
+                </div>
+                <div class="space-y-3">
+                    <h4 class="font-bold text-white text-base">② 私立学校という選択肢</h4>
+                    <p class="leading-relaxed">
+                        公立の採用試験と並行して、<b>私立高校の採用（日本私学教育研究所の適性検査や各学校の直接採用）</b>も視野に入れるべきです。私立学校は「実務経験重視」の採用を個別に行っているケースが多く、30代後半の優秀なエンジニアを年俸制や好待遇で迎え入れる独自の採用枠を設けている場合もあります。
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- フッター -->
+    <footer class="bg-slate-800 text-slate-400 py-8 border-t border-slate-700 text-center text-xs mt-auto no-print">
+        <p class="mb-2">© 2026 ITエンジニアから高校情報科教員へのキャリアロードマップ開発チーム</p>
+        <p>本ツールは大学のキャリアセンター、情報学部、教職課程を履修する学生、ならびにセカンドキャリアを検討する社会人のための教材として作成されています。</p>
+    </footer>
+
+    <!-- JavaScript 処理 -->
+    <script>
+        // フェーズデータ
+        const phaseData = {
+            1: {
+                title: "学業と教職課程の両立・免許の確実な取得",
+                age: "大学時代（18〜22歳）",
+                stars: "★★★★★",
+                color: "blue",
+                actions: [
+                    "<strong>教職課程の履修：</strong> 卒業要件の講義に加え、教育原理、発達理解、情報科教育法などの教職科目を漏れなく単位取得する。",
+                    "<strong>介護等体験・教育実習：</strong> 中学校免許も併せて取る場合は介護等体験が必須。高校情報のみの場合は、3〜4年次に行われる母校などでの教育実習（通常2週間）に全力で臨む。",
+                    "<strong>免許申請の完了：</strong> 卒業時に「高等学校教諭一種免許状（情報）」を都道府県教育委員会に必ず申請し、紙の免許状を手元に保管する。"
+                ],
+                point: "「大学時代の自分」と「30代後半の自分」を繋ぐ最大の切符がこの<b>教員免許状</b>です。近年、教員免許更新制が廃止されたため、ここで取得した免許は<b>一生モノの国家資格</b>となります。何があっても卒業と同時に取得手続きまで完了させておきましょう。"
+            },
+            2: {
+                title: "IT業界での「強み」となる実務経験の蓄積",
+                age: "IT企業勤務（20代〜30代前半）",
+                stars: "★★★★☆",
+                color: "indigo",
+                actions: [
+                    "<strong>現場スキルを究める：</strong> プログラミング（Python、JavaScript、SQLなど）、インフラ構築、クラウド、データサイエンスなど、「生徒に現場のレベルとして語れる武器」を身につける。",
+                    "<strong>リーダー・PM経験：</strong> チーム開発のマネジメントや、クライアントとの調整業務を経験する。これは学校現場における「生徒同士の協働学習の設計」「探究学習の指導」に直結します。",
+                    "<strong>教育への興味の維持：</strong> 企業で社内研修の講師を担当したり、技術書やプログラミングを子供向けに教えるボランティア等に触れておくのもおすすめ。"
+                ],
+                point: "「ただIT知識がある人」と「ITを使って課題解決できる人」の違いは、学校現場でもすぐ生徒に見抜かれます。民間でのリアルなプロジェクト推進力やセキュリティの知見こそが、他の教員にはない圧倒的な差別化要因になります。"
+            },
+            3: {
+                title: "教育界の「今」の学習要領分析と情報収集",
+                age: "転身準備（35歳前後）",
+                stars: "★★★★★",
+                color: "emerald",
+                actions: [
+                    "<strong>「情報I」「情報II」の分析：</strong> 現在の学習指導要領を熟読し、どのような授業が高校で行われているか分析する。特に共通テストで課されるレベル感を把握する。",
+                    "<strong>教員免許状の所在確認：</strong> 手元に免許状があるか確認。もし紛失した場合は、卒業した大学が所在する都道府県の教育委員会で「授与証明書」を発行してもらうことで効力を証明できます。",
+                    "<strong>志望自治体の採用枠調査：</strong> 各都道府県の過去数年の採用試験要項をダウンロードし、「社会人特別選考」の受験資格（実務経験年数の定義、免除される試験項目）をチェックする。"
+                ],
+                point: "最大の鬼門は「現在の教育状況とのギャップ」です。自分が高校生だった頃とは指導方法もカリキュラムも全く異なります。特に大学入試に直結する「情報I」の難易度や課題解決型のアプローチ方法について、事前に予習しておきましょう。"
+            },
+            4: {
+                title: "社会人枠選考を最大活用した教員採用試験",
+                age: "試験・採用（30代後半）",
+                stars: "★★★★★",
+                color: "amber",
+                actions: [
+                    "<strong>社会人選考のフル活用：</strong> 一般選考と異なり、教職教養や一般教養の筆記試験が「免除」または「一部軽減」される自治体が多数あります。これにより専門試験と人物評価（面接・模擬授業）にリソースを集中可能。",
+                    "<strong>小論文と模擬授業の対策：</strong> 社会人受験生で最も差がつくのが「模擬授業」です。専門知識があっても、高校生に向けて分かりやすく興味を惹きつける話し方ができるかを徹底練習します。",
+                    "<strong>複数自治体・私立の併願：</strong> スケジュールが合えば、居住地以外の隣接県や、通える範囲の私立高校の直接採用試験も並行して受けることで、合格率を大幅に高められます。"
+                ],
+                point: "試験対策は「働きながら」行う必要があります。筆記試験免除の有無で勉強時間が100時間以上変わるため、募集要項をパズルのように読み込み、自分に最も有利な自治体（社会人枠が充実しているところ）を狙うのが合格のコツです。"
+            },
+            5: {
+                title: "民間経験を教育現場に還元し、新しい学校をつくる",
+                age: "教職スタート（30代後半以降）",
+                stars: "★★★★★",
+                color: "rose",
+                actions: [
+                    "<strong>最初のギャップ乗り越え：</strong> 学校独特の文化やルール、部活動指導など、民間とは異なる習慣に最初戸惑うこともありますが、まずは生徒との信頼関係構築を最優先します。",
+                    "<strong>「生きたIT」の授業提供：</strong> 教科書をなぞるだけではない、実社会でデータサイエンスやWebシステムがどう活用されているかのストーリーを授業に組み込み、生徒を惹きつけます。",
+                    "<strong>校内デジタル化のリーダー：</strong> 先生方の多忙化解消のために、ITスキルを活かして事務作業の自動化や効率化ツールの導入を推進し、職員室でも頼られる存在へ。"
+                ],
+                point: "30代後半での転職は「即戦力」を期待されます。単なる情報の授業担当だけでなく、学校全体のデジタル化推進や、探究活動のコーディネーターとしての推進役になることで、学校にとって欠かせない貴重なリーダーとなるでしょう。"
+            }
+        };
+
+        // 面接質問データ
+        const questionData = {
+            1: {
+                question: "「なぜ現在、好待遇で安定しているIT企業を辞めて、30代後半になってまで教員になりたいのですか？」",
+                intent: "「単に民間企業での仕事に疲れた、逃げたいだけではないか？」という疑念を払拭し、教育に対する本物の熱意と使命感があるかを測ります。",
+                answer: "<b>【回答の構成ステップ】</b><br>" +
+                        "1. <b>きっかけ：</b> 企業活動の中で新人を教育した際や、高校の情報I必修化のニュースを見て、自分のスキルを次の世代の育成に注ぎたいと痛感したエピソードを伝える。<br>" +
+                        "2. <b>社会的使命：</b> ITの進歩が激しい現代において、教員不足が叫ばれる『情報科』にこそ、一線でプロダクトを作ってきた自分の知見が日本社会の未来に最も貢献できると主張する。<br>" +
+                        "3. <b>覚悟：</b> 30代後半という年齢を『これまでのキャリアで確立した対人スキル、業務推進力をそのまま活かせる最大の強み』としてアピールする。"
+            },
+            2: {
+                question: "「生徒にプログラミングを教えている際、『将来こんなの使わないからやりたくない』と言われたらどう対応しますか？」",
+                intent: "知識の一方的な押し付け（民間エンジニアにありがちな講義型）ではなく、生徒の目線に立って動機づけを行える教職への適性を評価します。",
+                answer: "<b>【回答の構成ステップ】</b><br>" +
+                        "1. <b>共感と受容：</b> まず生徒の『やりたくない』という気持ちを否定せず、『そうだよね、将来エンジニアにならないならそう思うのも当然だ』と受け止める。<br>" +
+                        "2. <b>目的の再定義：</b> プログラミングは『コードを書くこと』自体が目的ではなく、『物事を整理し、効率よく問題を解決する思考法（プログラミング的思考）』を鍛える訓練であることを説明する。<br>" +
+                        "3. <b>日常との接続：</b> 例えば、彼らが毎日使っているSNSやゲームの裏側の仕組みを例に挙げ、『日常の便利さはすべてこの論理で作られている。これを知ることで世の中の仕組みを見抜く力がつく』と興味を持たせる対話を行う。"
+            },
+            3: {
+                question: "「民間企業に比べて学校現場は非効率な仕組みや多忙な校務が多いですが、どのように適応し貢献しますか？」",
+                intent: "学校批判ばかりする評論家的な社会人ではなく、現場の一員として協調性を持って働きつつ、自らのスキルで貢献してくれる泥臭い熱意があるかを見ます。",
+                answer: "<b>【回答の構成ステップ】</b><br>" +
+                        "1. <b>謙虚さとリスペクト：</b> 『教育現場には、生徒の人間性形成という数値化できない最重要業務があり、そのための時間確保が不可欠であることを理解している』とリスペクトを示す。<br>" +
+                        "2. <b>協調の姿勢：</b> 単に新しいITツールを導入するのではなく、周囲の先生方の困りごとに耳を傾け、まずは最も簡単なファイル共有の改善などから手伝う姿勢を示す。<br>" +
+                        "3. <b>具体的な貢献案：</b> IT企業で磨いた業務効率化やデータ集計のノウハウを用いて、自身が所属する学年や分掌の校務負担を減らし、先生方が本来の生徒対応に集中できる環境作りに裏方として貢献する。"
+            }
+        };
+
+        // フェーズ選択関数
+        function selectPhase(num) {
+            // ボタンのアクティブ状態を更新
+            document.querySelectorAll('.phase-btn').forEach(btn => {
+                btn.className = "phase-btn text-left p-4 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition relative group";
+            });
+
+            const activeBtn = document.getElementById(`btn-phase-${num}`);
+            let colorClass = "blue";
+            if(num === 2) colorClass = "indigo";
+            if(num === 3) colorClass = "emerald";
+            if(num === 4) colorClass = "amber";
+            if(num === 5) colorClass = "rose";
+
+            activeBtn.className = `phase-btn text-left p-4 rounded-xl border-2 border-${colorClass}-500 bg-${colorClass}-50/50 hover:bg-${colorClass}-50 transition relative group`;
+
+            // 詳細表示の書き換え
+            const data = phaseData[num];
+            const detailContainer = document.getElementById('phase-detail-container');
+            
+            // 色マッピング
+            const bgMap = { blue: 'bg-blue-50/50', indigo: 'bg-indigo-50/50', emerald: 'bg-emerald-50/50', amber: 'bg-amber-50/50', rose: 'bg-rose-50/50' };
+            const borderMap = { blue: 'border-blue-100', indigo: 'border-indigo-100', emerald: 'border-emerald-100', amber: 'border-amber-100', rose: 'border-rose-100' };
+            const textBgMap = { blue: 'bg-blue-100 text-blue-700', indigo: 'bg-indigo-100 text-indigo-700', emerald: 'bg-emerald-100 text-emerald-700', amber: 'bg-amber-100 text-amber-700', rose: 'bg-rose-100 text-rose-700' };
+            const textClassMap = { blue: 'text-blue-800', indigo: 'text-indigo-800', emerald: 'text-emerald-800', amber: 'text-amber-800', rose: 'text-rose-800' };
+            const bulletMap = { blue: 'bg-blue-600', indigo: 'bg-indigo-600', emerald: 'bg-emerald-600', amber: 'bg-amber-600', rose: 'bg-rose-600' };
+
+            detailContainer.className = `mt-8 ${bgMap[data.color]} rounded-xl p-6 border ${borderMap[data.color]} transition-all duration-300`;
+
+            let actionsHtml = data.actions.map(action => `<li>${action}</li>`).join('');
+
+            detailContainer.innerHTML = `
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b ${borderMap[data.color]} pb-4 mb-4">
+                    <div>
+                        <span class="text-xs font-bold ${textBgMap[data.color]} px-3 py-1 rounded-full">${data.age}</span>
+                        <h3 class="text-xl font-bold text-slate-900 mt-1">${data.title}</h3>
+                    </div>
+                    <div class="text-sm text-slate-500 font-medium">重要度: <span class="text-red-500 font-bold">${data.stars}</span></div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-bold text-slate-800 flex items-center gap-2 mb-2">
+                            <span class="w-2 h-2 rounded-full ${bulletMap[data.color]}"></span> このフェーズの重要アクション
+                        </h4>
+                        <ul class="space-y-2 text-sm text-slate-600 pl-4 list-disc">
+                            ${actionsHtml}
+                        </ul>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg border border-slate-100 shadow-sm">
+                        <h4 class="font-bold text-slate-800 flex items-center gap-2 mb-2 text-sm text-slate-800">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                            </svg>
+                            将来に活きる「ココがポイント！」
+                        </h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            ${data.point}
+                        </p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // シミュレーター計算ロジック
+        function runSimulation() {
+            const license = document.getElementById('sim-license').value;
+            const experience = document.getElementById('sim-experience').value;
+            const style = document.getElementById('sim-style').value;
+
+            const resultContainer = document.getElementById('sim-result-text');
+
+            let mainRoute = "";
+            let examExemption = "";
+            let actionChecklist = [];
+
+            // 1. 免許に応じた基本判定
+            if (license === "yes_info") {
+                mainRoute = "<b>【即戦力情報教員候補ルート】</b> あなたはすでに最強の武器を持っています。大学で教員免許（情報）を修得済みのため、現行の法律上、追加の授業履修なしで今すぐ教職に就く権利があります。";
+                
+                if (experience === "exp_long") {
+                    examExemption = "社会人として豊富なIT経験があるため、ほぼすべての自治体で<b>「社会人特別選考」</b>の対象になります。1次試験の教職教養・一般教養試験が全免除され、1次免除で2次試験（面接・模擬授業・専門試験）からスタートできるケースが多いです。";
+                    actionChecklist = [
+                        "大学の学務課、または授与された都道府県教育委員会に連絡し、教員免許の再発行または「授与証明書」を取得する（数週間かかります）。",
+                        "希望する自治体の教育委員会HPから「教員採用試験 募集要項（社会人特別選考の枠）」をダウンロードし、勤務年数の条件を満たしているか確認する。",
+                        "最新の学習指導要領解説「情報編」を熟読し、高校でのプログラミング指導要領（Pythonなどの実例）を把握する。"
+                    ];
+                } else if (experience === "exp_mid") {
+                    examExemption = "一定の社会人経験があるため、多くの自治体で<b>社会人特別選考</b>、あるいは<b>一部試験免除</b>が適用される可能性があります。一般選考であっても年齢制限（多くの自治体で39〜49歳、一部は制限なし）をクリアしています。";
+                    actionChecklist = [
+                        "実務経験期間（通常3年以上）の証明書を提出する必要があるため、前職および現職の在職証明書の準備フローを確認する。",
+                        "一般選考での受験も視野に入れ、基本情報技術者レベルの知識が問われる「専門科目（情報）」の過去問を少しずつ解いてみる。"
+                    ];
+                } else {
+                    examExemption = "実務経験3年未満の場合、社会人選考の要件に届かない可能性がありますが、通常の<b>「一般選考」</b>で十分受験可能です。新卒時に比べて社会人経験がある分、面接の「生徒指導力」や「問題解決能力」で高く評価されます。";
+                    actionChecklist = [
+                        "一般選考の「教職教養」「一般教養」のテキストを購入し、仕事の合間に1日30分でも筆記試験の学習を始める。",
+                        "志望する自治体の情報教員の採用倍率をチェックする（近年は志望者が少ないため合格率が高めです）。"
+                    ];
+                }
+            } else if (license === "yes_other") {
+                mainRoute = "<b>【複数教科マルチ対応ルート】</b> 既に他教科（数学や理科など）の教員免許をお持ちです。これは非常に大きな強みです。";
+                examExemption = "すでに教員免許法における「基礎資格」を満たしているため、<b>『他教科免許所有者による隣接教科取得法』</b>等を利用して、短期間（大学の通信課程など）で情報の一種免許を上乗せ追加取得することが可能です。";
+                actionChecklist = [
+                    "通信制大学（佛教大、慶應通信、星槎大など）で情報の一種免許が取れるスクーリング・通信講座を調査する。すでに他教科免許があるため、わずか数単位（10〜16単位程度）で取得可能です。",
+                    "社会人選考、または他教科免許保有者選考を活用し、筆記試験免除のメリットを受けられるか確認する。"
+                ];
+            } else {
+                mainRoute = "<b>【リカバリー・特別免許ルート】</b> 大学で教職課程を修めていない状態です。しかし、30代後半のIT経験豊富なプロであれば道は閉ざされていません。";
+                examExemption = "最短で教員になる場合、自治体が個別に優秀な技術者を教員にスカウトする<b>「特別免許状制度」</b>を狙うか、通信制大学等に編入学して最短2年程度で普通免許状を取得する道があります。また、私立学校では免許を所持していなくても『期限付きで免許を取得することを条件に』採用してくれるケースもあります。";
+                actionChecklist = [
+                    "仕事と両立できる通信制大学（情報科教員免許取得コース）への編入学（3年次編入など）を検討する。",
+                    "文部科学省の「特別免許状の授与」に関するガイドラインを読み、自分が満たしそうな専門的知見の証明書（高度IT資格：応用情報・ネットワークスペシャリストなど）を整理する。"
+                ];
+            }
+
+            // 2. 働き方に応じた追加アドバイス
+            let styleAdvice = "";
+            if (style === "public") {
+                styleAdvice = "<b>公立高校の教員</b>を目指す場合、身分は『地方公務員』となります。安定性は抜群ですが、数年おきに『異動（転勤）』があります。採用試験は都道府県・政令指定都市ごとに実施されるため、勤務地を重視する場合は自治体ごとの採用動向（特に情報教員の採用人数）を調べることがファーストステップです。";
+            } else if (style === "private") {
+                styleAdvice = "<b>私立高校の教員</b>を目指す場合、学校ごとに個別に採用が行われます。転勤がなく、一つの学校に腰を据えて「理想のIT教育・カリキュラム」を作ることができます。私学適性検査を受けるほか、直接学校の求人サイトや教員転職エージェント（私学専門のもの）に登録しておくのが効果的です。";
+            } else {
+                styleAdvice = "<b>講師（非常勤・常勤）からスタート</b>する場合、採用試験をパスしていなくても『教員免許状』さえあれば、教育委員会の人材バンクに登録するだけで、欠員が出た学校から声がかかります。企業を退職せずに副業感覚（週数コマの非常勤）で授業を持ち、学校の雰囲気や適性を確かめるステップとして非常におすすめです。";
+            }
+
+            // HTMLにレンダリング
+            resultContainer.innerHTML = `
+                <div class="space-y-3">
+                    <p class="text-sm leading-relaxed">${mainRoute}</p>
+                    <div class="p-3 bg-indigo-950/60 rounded-lg border border-indigo-700/50 text-xs sm:text-sm">
+                        <strong class="text-indigo-300">💡 選考・免除のアドバイス：</strong><br>
+                        ${examExemption}
+                    </div>
+                    <div class="space-y-1.5">
+                        <h4 class="text-xs font-bold text-indigo-200 uppercase tracking-wider">今日から始めるべきアクション（To-Do）:</h4>
+                        <ul class="text-xs space-y-1 pl-4 list-decimal text-slate-200">
+                            ${actionChecklist.map(act => `<li>${act}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="mt-3 text-xs border-t border-indigo-800/80 pt-3 text-slate-300 leading-relaxed">
+                        <span class="font-bold text-amber-400">働き方（${style === "public" ? "公立" : style === "private" ? "私立" : "講師"}）へのアドバイス：</span><br>
+                        ${styleAdvice}
+                    </div>
+                </div>
+            `;
+        }
+
+        // 面接質問選択関数
+        function selectQuestion(num) {
+            // タブのアクティブクラス切り替え
+            document.querySelectorAll('.q-tab').forEach(btn => {
+                btn.className = "q-tab px-3 py-1.5 rounded-lg text-xs font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200";
+            });
+            document.getElementById(`qbtn-${num}`).className = "q-tab px-3 py-1.5 rounded-lg text-xs font-bold transition bg-blue-600 text-white";
+
+            const data = questionData[num];
+            const qBox = document.getElementById('question-box');
+
+            qBox.innerHTML = `
+                <div>
+                    <h4 class="text-sm font-bold text-slate-900 mb-1 flex gap-1 items-start">
+                        <span class="text-blue-600">Q.</span>
+                        <span>${data.question}</span>
+                    </h4>
+                    <p class="text-[11px] text-slate-500 mb-3"><strong>面接官の意図:</strong> ${data.intent}</p>
+                </div>
+                <div class="bg-white p-3 rounded-lg border border-slate-200 text-xs text-slate-700 leading-relaxed max-h-[140px] overflow-y-auto">
+                    ${data.answer}
+                </div>
+            `;
+        }
+
+        // 初期化ロード
+        window.onload = function() {
+            // シミュレータ初回起動
+            runSimulation();
+            // 面接質問初回起動
+            selectQuestion(1);
+        };
+    </script>
+</body>
+</html>
